@@ -1,0 +1,75 @@
+<div class="entry-card">
+  <div class="logo-wrapper">
+    <img [src]="getCompanyLogoUrl()" alt="Firma Logo" />
+  </div>
+  <form [formGroup]="travelForm" (ngSubmit)="onSubmit()">
+    <h2 class="question-title" style="margin-top: 20px;">Seyehatlerinizde hangi ulaşım araçlarını kullanıyorsunuz?</h2>
+    <div class="form-group">
+      <div class="vehicle-options">
+        <div *ngFor="let v of vehicleOptions" class="vehicle-card" [class.selected]="selectedVehicles.includes(v.type)"
+          (click)="toggleVehicle(v.type)">
+          <img src="assets/images/{{v.img}}" />
+          <span>{{ v.label }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="vehicle-grid">
+      <div class="vehicle-column">
+        <div *ngIf="selectedVehicles.includes(TravelVehicleTypeEnum.Plane)" class="vehicle-section">
+          <h3>Uçak Seyahat Bilgileri</h3>
+          <div class="input-group">
+            <label>Yurtiçi - Seyahat Adedi</label>
+            <input type="number" min="0" formControlName="domesticCount" (input)="updatePlaneKm('domestic')"
+              [ngClass]="{'is-invalid': isInvalid('domesticCount')}" />
+            <label>Yurtiçi - KM</label>
+            <input type="number" formControlName="domesticKm" [ngClass]="{'is-invalid': isInvalid('domesticKm')}" />
+          </div>
+          <div class="input-group">
+            <label>Yurtdışı - Seyahat Adedi</label>
+            <input type="number" min="0" formControlName="internationalCount" (input)="updatePlaneKm('international')"
+              [ngClass]="{'is-invalid': isInvalid('internationalCount')}" />
+            <label>Yurtdışı - KM</label>
+            <input type="number" formControlName="internationalKm"
+              [ngClass]="{'is-invalid': isInvalid('internationalKm')}" />
+          </div>
+        </div>
+        <div *ngIf="selectedVehicles.includes(TravelVehicleTypeEnum.Bus)" class="vehicle-section">
+          <h3>Otobüs Seyahat Bilgileri</h3>
+          <div class="input-group">
+            <label>Seyahat Adedi</label>
+            <input type="number" formControlName="busCount" (input)="updateBusKm()"
+              [ngClass]="{'is-invalid': isInvalid('busCount')}" />
+            <label>Toplam KM</label>
+            <input type="number" formControlName="busKm" [ngClass]="{'is-invalid': isInvalid('busKm')}" />
+          </div>
+        </div>
+      </div>
+      <div class="vehicle-column">
+        <div *ngIf="selectedVehicles.includes(TravelVehicleTypeEnum.Car)" class="vehicle-section">
+          <h3>Araba Seyahat Bilgileri</h3>
+          <div class="input-group">
+            <label>Seyahat Adedi</label>
+            <input type="number" formControlName="carCount" (input)="updateCarKm()"
+              [ngClass]="{'is-invalid': isInvalid('carCount')}" />
+            <label>Toplam KM</label>
+            <input type="number" formControlName="carKm" [ngClass]="{'is-invalid': isInvalid('carKm')}" />
+          </div>
+        </div>
+        <div *ngIf="selectedVehicles.includes(TravelVehicleTypeEnum.Train)" class="vehicle-section">
+          <h3>Tren Seyahat Bilgileri</h3>
+          <div class="input-group">
+            <label>Seyahat Adedi</label>
+            <input type="number" formControlName="trainCount" (input)="updateTrainKm()"
+              [ngClass]="{'is-invalid': isInvalid('trainCount')}" />
+            <label>Toplam KM</label>
+            <input type="number" formControlName="trainKm" [ngClass]="{'is-invalid': isInvalid('trainKm')}" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="form-buttons">
+      <button type="button" (click)="goBack()">Önceki</button>
+      <button type="submit">Kaydet & Devam Et</button>
+    </div>
+  </form>
+</div>

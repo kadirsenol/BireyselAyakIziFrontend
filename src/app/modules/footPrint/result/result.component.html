@@ -1,0 +1,39 @@
+<div class="entry-card">
+  <div class="logo-wrapper">
+    <img [src]="getCompanyLogoUrl()" alt="Firma Logo" />
+  </div>
+  <ng-container *ngIf="!showResult">
+    <p class="result-text">
+      Sürdürülebilir Bir Geleceğe Adım Atın!
+      Karbon ayak iziniz, dünyamız üzerindeki etkilerinizin bir göstergesidir.
+      İklim değişikliğiyle mücadele etmek için küçük ama etkili adımlar atabilirsiniz.
+      İşte sürdürülebilir bir yaşama katkı sağlayacak bazı öneriler:
+      <br><br>
+      Ulaşımda Seçimler: Toplu taşıma, yürüyüş veya bisiklet gibi daha sürdürülebilir seçenekleri tercih edin.
+      Araç kullanmanız gerekiyorsa, araç paylaşımını değerlendirin.
+      <br><br>
+      Enerji Tüketimi: Evinizde enerji verimliliğini artırmak için tasarruflu ampuller, enerji tasarruflu cihazlar
+      kullanın ve gereksiz aydınlatmaları kapatın.
+      Güneş enerjisi gibi yenilenebilir enerji kaynaklarına yönelmeyi değerlendirin.
+      <br><br>
+      Atık Yönetimi: Geri dönüşüm alışkanlığı edinin. Tek kullanımlık plastiklerden kaçının ve mümkünse kompost yaparak
+      organik atıklarınızı geri dönüştürün.
+      <br><br>
+      Alışverişte Sürdürülebilir Tercihler: Yerel üreticileri destekleyin, fazla ambalajlı ürünlerden kaçının ve ikinci
+      el alışverişi değerlendirin.
+      Gereksiz tüketimi azaltarak sürdürülebilir modaya katkıda bulunun.
+      <br><br>
+      Yemek Tercihleri: Bitkisel bazlı yiyeceklerin karbon ayak izinin daha düşük olduğunu unutmayın.
+      Daha fazla sebze, meyve ve tahil tüketerek beslenmenizi çevre dostu hale getirebilirsiniz.
+    </p>
+    <div class="form-buttons">
+      <button type="button" (click)="goBack()">Önceki</button>
+      <button type="button" (click)="finishTest()">Bitir</button>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="showResult">
+    <p class="result-text">
+      Sonuçlarınızı mail ile size ulaştıracağız.
+    </p>
+  </ng-container>
+</div>

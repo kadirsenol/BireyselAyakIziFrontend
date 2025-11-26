@@ -1,0 +1,22 @@
+<div class="entry-card">
+  <div class="logo-wrapper">
+    <img [src]="getCompanyLogoUrl()" alt="Firma Logo" />
+  </div>
+  <form [formGroup]="stkForm" (ngSubmit)="onSubmit()">
+    <h2></h2>
+    <div class="form-group">
+      <label>Çevreci STK üyeliğiniz var mı?</label>
+      <div class="stk-options">
+        <div *ngFor="let option of stkOptions" class="stk-card" [class.selected]="selectedOption === option.value"
+          (click)="selectOption(option)">
+          <img src="assets/images/{{option.img}}" alt="{{option.label}}" />
+          <span>{{option.label}}</span>
+        </div>
+      </div>
+    </div>
+    <div class="form-buttons">
+      <button type="button" (click)="goBack()">Önceki</button>
+      <button type="submit">Kaydet & Devam Et</button>
+    </div>
+  </form>
+</div>

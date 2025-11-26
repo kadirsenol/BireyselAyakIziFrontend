@@ -1,0 +1,33 @@
+<div class="entry-card">
+    <div class="logo-wrapper">
+        <img [src]="getCompanyLogoUrl()" alt="Firma Logo" />
+    </div>
+    <form [formGroup]="recyclingForm" (ngSubmit)="onSubmit()">
+        <h2></h2>
+        <h2>Geri dönüşüm yapıyor musunuz?</h2>
+        <div class="form-group">
+            <div class="recycling-options">
+                <div *ngFor="let option of recyclingOptions" class="recycling-card"
+                    [class.selected]="selectedRecycling === option.value" (click)="selectRecycling(option)">
+                    <img src="assets/images/{{option.img}}" alt="{{option.label}}" />
+                    <span>{{option.label}}</span>
+                </div>
+            </div>
+            <div *ngIf="selectedRecycling === true" class="form-group">
+                <h2></h2>
+                <label>Kompost/Vermikompost yapıyor musunuz?</label>
+                <div class="compost-options">
+                    <div *ngFor="let option of compostOptions" class="compost-card"
+                        [class.selected]="selectedCompost === option.value" (click)="selectCompost(option)">
+                        <img src="assets/images/{{option.img}}" alt="{{option.label}}" />
+                        <span>{{option.label}}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-buttons">
+            <button type="button" (click)="goBack()">Önceki</button>
+            <button type="submit">Kaydet & Devam Et</button>
+        </div>
+    </form>
+</div>

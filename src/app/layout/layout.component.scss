@@ -1,0 +1,63 @@
+.layout-container {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  /* Modern gradient arka plan */
+  background: linear-gradient(-45deg, #e3eae7, #3c8e67, #53e7cf, #46da72);
+  background-size: 400% 400%;
+  animation: gradientAnimation 12s ease infinite;
+}
+
+/* İçerik alanı tam ortalı, footer üstünde esnek */
+.page-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  z-index: 10;
+  padding: 0;
+}
+
+/* --- ARKA PLAN LOGO MERKEZ ORTADA --- */
+.background-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.10;
+}
+
+.logo-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: bgPulse 7.5s infinite ease-in-out;
+}
+
+.background-logo img {
+  width: min(55vw, 650px);
+  height: auto;
+  filter: blur(1.8px) drop-shadow(0 0 24px rgba(255, 255, 255, 0.25));
+  user-select: none;
+}
+
+/* Gradient animasyonu */
+@keyframes gradientAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Logo nabız animasyonu */
+@keyframes bgPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.06); }
+}

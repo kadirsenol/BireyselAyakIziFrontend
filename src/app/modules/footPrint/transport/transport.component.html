@@ -1,0 +1,27 @@
+<div class="entry-card">
+  <div class="logo-wrapper">
+    <img [src]="getCompanyLogoUrl()" alt="Firma Logo" />
+  </div>
+  <form [formGroup]="transportForm" (ngSubmit)="onSubmit()">
+    <h2></h2>
+    <div class="form-group">
+      <label>İşe nasıl gelip gidiyorsunuz?</label>
+      <div class="transport-options">
+        <div *ngFor="let option of transportOptions" class="transport-card"
+          [class.selected]="selectedTransport === option.value" (click)="selectTransport(option)">
+          <img src="assets/images/{{option.img}}" alt="{{option.label}}" />
+          <span>{{option.label}}</span>
+        </div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Gidilen Km</label>
+      <input type="number" formControlName="kmForTransport" placeholder="Km giriniz"
+        [ngClass]="{'is-invalid': isInvalid('kmForTransport')}" />
+    </div>
+    <div class="form-buttons">
+      <button type="button" (click)="goBack()">Önceki</button>
+      <button type="submit">Kaydet & Devam Et</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,10 @@
+<div class="timeline-container">
+  <div class="timeline-step" 
+       *ngFor="let step of steps; let i = index"
+       [class.active]="i <= currentStep"
+       >
+    <div class="circle">{{ i + 1 }}</div>
+    <div class="label">{{ step }}</div>
+    <div class="line" *ngIf="i < steps.length - 1"></div>
+  </div>
+</div>

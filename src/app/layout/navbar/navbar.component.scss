@@ -1,0 +1,17 @@
+.navbar {
+  width: 90%;
+  height: 80px;
+  margin: 15px auto;
+  border-radius: 18px;
+
+  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  display: flex;
+  justify-content: center; /* timeline ortada */
+  align-items: center;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  position: relative;
+  z-index: 10;
+}

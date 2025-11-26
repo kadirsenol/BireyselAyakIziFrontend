@@ -1,0 +1,114 @@
+.entry-card {
+  width: 600px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 18px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 20;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+
+  label {
+    margin-bottom: 5px;
+    color: white;
+    font-weight: 500;
+    margin-top: 15px;
+  }
+
+  .logo-wrapper {
+    position: absolute;
+    top: -50px;
+    width: 100px;
+    height: 100px;
+
+    img {
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.4));
+    }
+  }
+
+  form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .form-group {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      .spending-inputs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        width: 100%;
+
+        .spending-card {
+          display: flex;
+          flex-direction: column;
+          flex: 1 1 calc(20% - 8px);
+          min-width: 100px;
+
+          label {
+            margin-bottom: 5px;
+            color: white;
+            font-weight: 500;
+            font-size: 14px;
+            text-align: center;
+          }
+
+          input {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            text-align: center;
+            width: 100%;
+            box-sizing: border-box;
+
+            &::placeholder {
+              color: rgba(255, 255, 255, 0.6);
+            }
+          }
+        }
+      }
+    }
+
+    .form-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 15px;
+      width: 100%;
+
+      button {
+        padding: 10px 0;
+        border-radius: 12px;
+        border: none;
+        background-color: #46da72;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        width: 48%;
+        transition: all 0.3s ease;
+
+        &:hover {
+          background-color: #3c8e67;
+        }
+      }
+    }
+  }
+}
+
+.is-invalid {
+  border: 2px solid #ff4d4d !important;
+  box-shadow: 0 0 0 2px rgba(255, 77, 77, 0.2) !important;
+  border-radius: 6px !important;
+}

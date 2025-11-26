@@ -1,0 +1,58 @@
+.entry-card {
+  width: 600px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 18px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 20;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+
+  .logo-wrapper {
+    position: absolute;
+    top: -50px;
+    width: 100px;
+    height: 100px;
+
+    img {
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.4));
+    }
+  }
+
+  .result-text {
+    color: white;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: justify;
+    margin-top: 60px;
+  }
+
+  .form-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    width: 100%;
+
+    button {
+      padding: 10px 0;
+      border-radius: 12px;
+      border: none;
+      background-color: #46da72;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      width: 48%;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background-color: #3c8e67;
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+<div class="entry-card">
+  <div class="logo-wrapper">
+    <img [src]="getCompanyLogoUrl()" alt="Firma Logo" />
+  </div>
+  <form [formGroup]="greenFairForm" (ngSubmit)="onSubmit()">
+    <h2></h2>
+    <div class="form-group">
+      <label>Daha önce Yeşil Fuara katıldınız mı?</label>
+      <div class="greenfair-options">
+        <div *ngFor="let option of greenFairOptions" class="greenfair-card"
+          [class.selected]="selectedOption === option.value" (click)="selectOption(option)">
+          <img src="assets/images/{{option.img}}" alt="{{option.label}}" />
+          <span>{{option.label}}</span>
+        </div>
+      </div>
+      <input *ngIf="selectedOption === true" type="text" formControlName="fairDetails"
+        placeholder="Katıldığınız yılı veya fuar adını girin" class="fair-input"
+        [ngClass]="{'is-invalid': isInvalid('fairDetails')}" />
+    </div>
+    <div class="form-buttons">
+      <button type="button" (click)="goBack()">Önceki</button>
+      <button type="submit">Kaydet & Devam Et</button>
+    </div>
+  </form>
+</div>

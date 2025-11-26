@@ -1,0 +1,77 @@
+.toast-container {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  z-index: 9999;
+  font-family: 'Inter', 'Roboto', sans-serif;
+}
+
+.toast {
+  position: relative;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  color: white;
+  min-width: 220px;
+  max-width: 400px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  font-weight: 500;
+  overflow: hidden;
+  cursor: default;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  display: flex;
+  flex-direction: column; /* Uzun metin alt satıra geçsin */
+}
+
+.toast:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+
+.toast-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start; /* X butonu üstte kalacak */
+  gap: 0.5rem;
+  word-break: break-word; /* Uzun kelimeleri de sar */
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  font-weight: bold;
+  flex-shrink: 0; /* X butonunun küçülmesini engeller */
+}
+
+.close-btn:hover {
+  color: #ccc;
+}
+
+.progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  width: 100%;
+  background: rgba(255,255,255,0.3);
+  border-radius: 0 0 8px 8px;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  background: rgba(255,255,255,1);
+  transition: width 0.05s linear;
+}
+
+.success { background-color: #28a745; }
+.error { background-color: #dc3545; }
+.info { background-color: #17a2b8; }
+.warning { background-color: #ffc107; color: #212529; }

@@ -1,0 +1,31 @@
+<div class="entry-card">
+  <div class="logo-wrapper">
+    <img [src]="getCompanyLogoUrl()" alt="Firma Logo" />
+  </div>
+  <form [formGroup]="acForm" (ngSubmit)="onSubmit()">
+    <label>Klima kullanıyor musunuz ?</label>
+    <div class="form-group">
+      <div class="ac-options">
+        <div *ngFor="let option of acOptions" class="ac-card" [class.selected]="selectedOption === option.value"
+          (click)="selectOption(option)">
+          <img src="assets/images/{{option.img}}" alt="{{option.label}}" />
+          <span>{{option.label}}</span>
+        </div>
+      </div>
+      <div *ngIf="selectedOption === true" class="ac-inputs">
+        <label>Klima Isı Birimini Biliyorsanız Seçin</label>
+        <select formControlName="heatUnit">
+          <option *ngFor="let unit of heatUnits" [value]="unit.value">{{unit.label}}</option>
+        </select>
+
+        <label>Yılda Kaç Gün Kullanıyorsunuz?</label>
+        <input type="number" min="0" formControlName="daysPerYear" placeholder="Gün sayısı"
+          [ngClass]="{'is-invalid': isInvalid('daysPerYear')}" />
+      </div>
+    </div>
+    <div class="form-buttons">
+      <button type="button" (click)="goBack()">Önceki</button>
+      <button type="submit">Kaydet & Devam Et</button>
+    </div>
+  </form>
+</div>

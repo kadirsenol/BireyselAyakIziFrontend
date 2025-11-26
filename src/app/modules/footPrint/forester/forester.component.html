@@ -1,0 +1,25 @@
+<div class="entry-card">
+  <div class="logo-wrapper">
+    <img [src]="getCompanyLogoUrl()" alt="Firma Logo" />
+  </div>
+  <form [formGroup]="foresterForm" (ngSubmit)="onSubmit()">
+    <h2></h2>
+    <h2>Hiç ağaç ektiniz mi?</h2>
+    <div class="form-group">
+      <div class="forester-options">
+        <div *ngFor="let option of foresterOptions" class="forester-card"
+          [class.selected]="selectedOption === option.value" (click)="selectOption(option)">
+          <img src="assets/images/{{option.img}}" alt="{{option.label}}" />
+          <span>{{option.label}}</span>
+        </div>
+      </div>
+      <input *ngIf="selectedOption === true" type="number" formControlName="treeCount"
+        placeholder="Kaç adet ağaç ektiniz?" class="tree-count-input"
+        [ngClass]="{'is-invalid': isInvalid('treeCount')}" />
+    </div>
+    <div class="form-buttons">
+      <button type="button" (click)="goBack()">Önceki</button>
+      <button type="submit">Kaydet & Devam Et</button>
+    </div>
+  </form>
+</div>

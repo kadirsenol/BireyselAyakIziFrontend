@@ -1,0 +1,34 @@
+<div class="entry-card">
+  <div class="logo-wrapper">
+    <img [src]="getCompanyLogoUrl()" alt="Firma Logo" />
+  </div>
+  <form [formGroup]="spendingForm" (ngSubmit)="onSubmit()">
+    <label>Aylık malzeme bilgisi giriniz.</label>
+    <div class="form-group">
+      <div class="spending-inputs">
+        <div class="spending-card">
+          <label>Dışarıda ne sıklıkla yemek yersiniz?</label>
+          <select formControlName="eatingOutFrequency" class="autocomplete"
+            [ngClass]="{'is-invalid': isInvalid('eatingOutFrequency')}">
+            <option [ngValue]="null" disabled selected>Seçiniz</option>
+            <option *ngFor="let opt of daysPerWeekOptions" [value]="opt.value">{{opt.label}}</option>
+          </select>
+        </div>
+        <div class="spending-card">
+          <label>Haftada ne kadar hayvansal gıda tüketirsiniz? (kg)</label>
+          <input type="number" formControlName="weeklyAnimalFood"
+            [ngClass]="{'is-invalid': isInvalid('weeklyAnimalFood')}" />
+        </div>
+        <div class="spending-card">
+          <label>Haftada ne kadar bitkisel gıda tüketirsiniz? (kg)</label>
+          <input type="number" formControlName="weeklyPlantFood"
+            [ngClass]="{'is-invalid': isInvalid('weeklyPlantFood')}" />
+        </div>
+      </div>
+    </div>
+    <div class="form-buttons">
+      <button type="button" (click)="goBack()">Önceki</button>
+      <button type="submit">Kaydet & Devam Et</button>
+    </div>
+  </form>
+</div>

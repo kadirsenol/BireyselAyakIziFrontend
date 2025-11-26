@@ -1,0 +1,144 @@
+.entry-card {
+  width: 440px;
+  max-width: 95vw;
+  background: rgba(255,255,255,0.12);
+  padding: 25px 25px 30px 25px;
+  border-radius: 18px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+
+  .question-title {
+    color: white;
+    text-align: center;
+    margin-bottom: 18px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .logo-wrapper {
+    position: absolute;
+    top: -45px;
+    width: 90px;
+    margin-top: 5px;
+    img {
+      width: 100%;
+    }
+  }
+
+  .vehicle-options {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+
+    .vehicle-card {
+      width: 65px;
+      padding: 2px;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      img {
+        width: 36px;
+        height: 36px;
+        margin-bottom: 4px;
+      }
+
+      span {
+        font-size: 11px;
+        color: white;
+      }
+
+      &:hover {
+        border-color: #46da72;
+      }
+
+      &.selected {
+        border-color: #46da72;
+        background: rgba(70,218,114,0.2);
+      }
+    }
+  }
+
+  .vehicle-grid {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+    margin-top: 7px;
+
+    .vehicle-column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .vehicle-section {
+      background: rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 12px;
+
+      h3 {
+        color: #46da72;
+        margin-bottom: 8px;
+        text-align: center;
+        font-size: 14px;
+      }
+
+      .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      label {
+        font-size: 12px;
+        color: white;
+      }
+
+      input {
+        width: 100%;
+        padding: 6px 8px;
+        border-radius: 6px;
+        border: 1px solid rgba(255,255,255,0.3);
+        background: rgba(0,0,0,0.2);
+        color: white;
+        font-size: 13px;
+      }
+    }
+  }
+
+  .form-buttons {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+
+    button {
+      width: 48%;
+      padding: 9px;
+      border-radius: 10px;
+      border: none;
+      background: #46da72;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+
+      &:hover {
+        background: #3c8e67;
+      }
+    }
+  }
+}
+
+.is-invalid {
+  border: 2px solid #ff4d4d !important;
+  box-shadow: 0 0 0 2px rgba(255, 77, 77, 0.2) !important;
+  border-radius: 6px !important;
+}

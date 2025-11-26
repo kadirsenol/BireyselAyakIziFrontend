@@ -1,0 +1,46 @@
+<div class="entry-card">
+  <div class="logo-wrapper">
+    <img [src]="getCompanyLogoUrl()" alt="Firma Logo" />
+  </div>
+  <form [formGroup]="entryForm" (ngSubmit)="onSubmit()">
+    <h2></h2>
+    <div class="form-group">
+      <label>Firma Adı</label>
+      <div class="company-input-wrapper">
+        <input *ngIf="companyInputType === InputTypeEnum.Input" formControlName="companyName"
+          placeholder="Firma adı giriniz" [ngClass]="{'is-invalid': isInvalid('companyName')}" />
+        <select *ngIf="companyInputType === InputTypeEnum.AutoComplete" formControlName="companyName" [ngClass]="{'is-invalid': isInvalid('companyName')}" >
+          <option *ngFor="let c of companyOptions" [value]="c.label">
+            {{ c.label }}
+          </option>
+        </select>
+        <label class="checkbox-label">
+          <input type="checkbox" formControlName="companyInputTypeCheckbox" (change)="toggleCompanyInputType($event)" />
+          Dropdown kullan
+        </label>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Bölüm</label>
+      <input type="text" formControlName="department" placeholder="Bölüm"
+        [ngClass]="{'is-invalid': isInvalid('department')}" />
+    </div>
+    <div class="form-group">
+      <label>Ad - Soyad</label>
+      <input type="text" formControlName="fullName" placeholder="Ad Soyad"
+        [ngClass]="{'is-invalid': isInvalid('fullName')}" />
+    </div>
+    <div class="form-group">
+      <label>E-posta</label>
+      <input type="email" formControlName="eposta" placeholder="eposta@example.com"
+        [ngClass]="{'is-invalid': isInvalid('eposta')}" />
+    </div>
+    <div class="form-group">
+      <label>Cinsiyet</label>
+      <select formControlName="genderTypeID" [ngClass]="{'is-invalid': isInvalid('genderTypeID')}">
+        <option *ngFor="let gender of genderOptions" [value]="gender.value">{{gender.label}}</option>
+      </select>
+    </div>
+    <button type="submit">Kaydet ve Devam Et</button>
+  </form>
+</div>

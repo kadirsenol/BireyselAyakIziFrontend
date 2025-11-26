@@ -1,0 +1,40 @@
+<div class="entry-card">
+  <div class="logo-wrapper">
+    <img [src]="getCompanyLogoUrl()" alt="Firma Logo" />
+  </div>
+  <form [formGroup]="spendingForm" (ngSubmit)="onSubmit()">
+    <label>Aylık malzeme bilgisi giriniz.</label>
+    <div class="form-group">
+      <div class="spending-inputs">
+        <div class="spending-card">
+          <label>Aylık kıyafet harcamanız (TL)</label>
+          <input type="number" formControlName="monthlyClothes"
+            [ngClass]="{'is-invalid': isInvalid('monthlyClothes')}" />
+        </div>
+        <div class="spending-card">
+          <label>Aylık kozmetik harcamanız (TL)</label>
+          <input type="number" formControlName="monthlyCosmetic"
+            [ngClass]="{'is-invalid': isInvalid('monthlyCosmetic')}" />
+        </div>
+        <div class="spending-card">
+          <label>Kişisel bakım harcamanız (TL)</label>
+          <input type="number" formControlName="monthlyPersonalCare"
+            [ngClass]="{'is-invalid': isInvalid('monthlyPersonalCare')}" />
+        </div>
+        <div class="spending-card">
+          <label>Aylık elektronik harcamanız (TL)</label>
+          <input type="number" formControlName="monthlyElectronics"
+            [ngClass]="{'is-invalid': isInvalid('monthlyElectronics')}" />
+        </div>
+        <div class="spending-card">
+          <label>Yerel veya global marka tercihi (TL)</label>
+          <input type="number" formControlName="monthlyBrand" [ngClass]="{'is-invalid': isInvalid('monthlyBrand')}" />
+        </div>
+      </div>
+    </div>
+    <div class="form-buttons">
+      <button type="button" (click)="goBack()">Önceki</button>
+      <button type="submit">Kaydet & Devam Et</button>
+    </div>
+  </form>
+</div>

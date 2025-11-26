@@ -1,0 +1,16 @@
+<div class="toast-container">
+      <div *ngFor="let t of toasts" 
+           class="toast" 
+           [ngClass]="t.type"
+           [@fadeAnimation]
+           (mouseenter)="pauseToast(t)" 
+           (mouseleave)="resumeToast(t)">
+        <div class="toast-content">
+          <span>{{ t.message }}</span>
+          <button class="close-btn" (click)="removeToast(t)">×</button>
+        </div>
+        <div class="progress-bar">
+          <div class="progress" [style.width.%]="t.progress"></div>
+        </div>
+      </div>
+</div>

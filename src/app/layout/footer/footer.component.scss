@@ -1,0 +1,42 @@
+.layout-container {
+  height: 100vh; /* viewport yüksekliği */
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+
+  /* Modern gradient arka plan */
+  background: linear-gradient(-45deg, #e3eae7, #3c8e67, #53e7cf, #46da72);
+  background-size: 400% 400%;
+  animation: gradientAnimation 12s ease infinite;
+}
+
+.page-content {
+  flex: 1; /* Footer’ı en alta iter */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  z-index: 10;
+  padding: 0;
+}
+
+.footer {
+  width: 90%;
+  height: 55px;
+  margin: 0 auto; /* margin-bottom kaldırıldı */
+  margin-bottom: 15px;
+  border-radius: 18px;
+  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-weight: 500;
+
+  box-shadow: 0 -8px 30px rgba(0,0,0,0.15);
+}
